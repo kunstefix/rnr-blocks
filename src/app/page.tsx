@@ -1,65 +1,112 @@
-import Image from "next/image";
+import { NewsletterForm } from "@/components/newsletter-form";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
+    <div className="flex min-h-screen flex-col items-center justify-center bg-gradient-to-b from-background to-muted/20 px-4 py-12 sm:px-6 lg:px-8">
+      <div className="w-full max-w-4xl space-y-12 text-center">
+        {/* Hero Section */}
+        <div className="space-y-6">
+          <Badge variant="outline" className="mb-4">
+            Coming Soon
+          </Badge>
+          <h1 className="text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl lg:text-7xl">
+            React Native Reusables
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p className="mx-auto max-w-2xl text-lg text-muted-foreground sm:text-xl">
+            A premium library of beautiful, production-ready React Native components and blocks for mobile apps. 
+            Build stunning iOS and Android applications faster with our carefully crafted, monetized component collection.
           </p>
+          
+          {/* Tech Stack Badges */}
+          <div className="flex flex-wrap items-center justify-center gap-3 pt-4">
+            <Badge variant="secondary" className="text-sm px-3 py-1">
+              Expo
+            </Badge>
+            <Badge variant="secondary" className="text-sm px-3 py-1">
+              NativeWind
+            </Badge>
+            <Badge variant="secondary" className="text-sm px-3 py-1">
+              React Native Reusables
+            </Badge>
+            <Badge variant="secondary" className="text-sm px-3 py-1">
+              TypeScript
+            </Badge>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        {/* Features Grid */}
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <Card>
+            <CardHeader>
+              <CardTitle>Built for Expo</CardTitle>
+              <CardDescription>
+                Optimized for Expo framework - seamless development and deployment
+              </CardDescription>
+            </CardHeader>
+          </Card>
+          <Card>
+            <CardHeader>
+              <CardTitle>NativeWind Styling</CardTitle>
+              <CardDescription>
+                Styled with NativeWind for a familiar Tailwind CSS experience
+              </CardDescription>
+            </CardHeader>
+          </Card>
+          <Card>
+            <CardHeader>
+              <CardTitle>Mobile-First</CardTitle>
+              <CardDescription>
+                Components designed specifically for iOS and Android mobile apps
+              </CardDescription>
+            </CardHeader>
+          </Card>
+          <Card>
+            <CardHeader>
+              <CardTitle>Copy & Paste</CardTitle>
+              <CardDescription>
+                Simple copy-paste workflow - integrate components instantly
+              </CardDescription>
+            </CardHeader>
+          </Card>
+          <Card>
+            <CardHeader>
+              <CardTitle>TypeScript</CardTitle>
+              <CardDescription>
+                Fully typed components with excellent developer experience
+              </CardDescription>
+            </CardHeader>
+          </Card>
+          <Card>
+            <CardHeader>
+              <CardTitle>Production Ready</CardTitle>
+              <CardDescription>
+                Battle-tested components ready for your mobile app production
+              </CardDescription>
+            </CardHeader>
+          </Card>
         </div>
-      </main>
+
+        {/* Newsletter Section */}
+        <Card className="mx-auto max-w-lg">
+          <CardHeader>
+            <CardTitle>Get Notified When We Launch</CardTitle>
+            <CardDescription>
+              Be the first to know when React Native Reusables is available. 
+              Subscribe to our newsletter for early access and exclusive updates.
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <NewsletterForm />
+          </CardContent>
+        </Card>
+
+        {/* Footer */}
+        <div className="pt-8 text-sm text-muted-foreground">
+          <p>© {new Date().getFullYear()} React Native Reusables. All rights reserved.</p>
+        </div>
+      </div>
     </div>
   );
 }
