@@ -38,6 +38,17 @@ export function NewsletterForm() {
     }
   };
 
+  // If success, only show the message
+  if (status === "success") {
+    return (
+      <div className="w-full max-w-md">
+        <p className="text-sm mt-2 text-green-600 dark:text-green-400">
+          {message}
+        </p>
+      </div>
+    );
+  }
+
   return (
     <form onSubmit={handleSubmit} className="flex flex-col gap-3 sm:flex-row w-full max-w-md">
       <Input
@@ -51,13 +62,13 @@ export function NewsletterForm() {
       />
       <Button 
         type="submit" 
-        disabled={status === "loading" || status === "success"}
+        disabled={status === "loading"}
         size="default"
       >
-        {status === "loading" ? "Subscribing..." : status === "success" ? "Subscribed!" : "Subscribe"}
+        {status === "loading" ? "Subscribing..." : "Subscribe"}
       </Button>
-      {message && (
-        <p className={`text-sm mt-2 ${status === "success" ? "text-green-600 dark:text-green-400" : "text-red-600 dark:text-red-400"}`}>
+      {message && status === "error" && (
+        <p className="text-sm mt-2 text-red-600 dark:text-red-400">
           {message}
         </p>
       )}

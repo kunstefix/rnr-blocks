@@ -12,10 +12,10 @@ export default function Home() {
             Coming Soon
           </Badge>
           <h1 className="text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl lg:text-7xl">
-            React Native Reusables
+            React Native Reusables blocks
           </h1>
           <p className="mx-auto max-w-2xl text-lg text-muted-foreground sm:text-xl">
-            A premium library of beautiful, production-ready React Native components and blocks for mobile apps. 
+            A premium library of beautiful, production-ready React Native blocks for mobile apps. 
             Build stunning iOS and Android applications faster with our carefully crafted, monetized component collection.
           </p>
           
@@ -28,7 +28,7 @@ export default function Home() {
               NativeWind
             </Badge>
             <Badge variant="secondary" className="text-sm px-3 py-1">
-              React Native Reusables
+              React Native Reusables blocks
             </Badge>
             <Badge variant="secondary" className="text-sm px-3 py-1">
               TypeScript
@@ -104,7 +104,7 @@ export default function Home() {
 
         {/* Footer */}
         <div className="pt-8 text-sm text-muted-foreground">
-          <p>© {new Date().getFullYear()} React Native Reusables. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} RNRBlocks. All rights reserved.</p>
         </div>
       </div>
     </div>
