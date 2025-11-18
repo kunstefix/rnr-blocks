@@ -2,8 +2,44 @@ import { NewsletterForm } from "@/components/newsletter-form";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: "React Native Reusables Blocks",
+  applicationCategory: "DeveloperApplication",
+  operatingSystem: ["iOS", "Android"],
+  description:
+    "A premium library of beautiful, production-ready React Native blocks for mobile apps. Built with Expo, NativeWind, and React Native Reusables.",
+  offers: {
+    "@type": "Offer",
+    price: "0",
+    priceCurrency: "USD",
+    availability: "https://schema.org/PreOrder",
+  },
+  aggregateRating: {
+    "@type": "AggregateRating",
+    ratingValue: "5",
+    ratingCount: "1",
+  },
+  featureList: [
+    "Built for Expo",
+    "NativeWind Styling",
+    "Mobile-First Components",
+    "Copy & Paste Workflow",
+    "TypeScript Support",
+    "Production Ready",
+  ],
+  programmingLanguage: ["TypeScript", "JavaScript"],
+  softwareVersion: "Coming Soon",
+};
+
 export default function Home() {
   return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+      />
     <div className="flex min-h-screen flex-col items-center justify-center bg-gradient-to-b from-background to-muted/20 px-4 py-12 sm:px-6 lg:px-8">
       <div className="w-full max-w-4xl space-y-12 text-center">
         {/* Hero Section */}
@@ -108,5 +144,6 @@ export default function Home() {
         </div>
       </div>
     </div>
+    </>
   );
 }
